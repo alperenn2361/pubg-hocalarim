@@ -379,7 +379,7 @@ function drawMap(tm){const[mx,my]=MK();let z=1;if(tm>2.9)z=1+Math.pow((tm-2.9)/(
 const EM=[-99,-99,-99,-99],SAYK=[0,0,0,0],CTAP=[];let DANCE=-99;
 const dancing=t=>t-DANCE>=0&&t-DANCE<5;
 function disco(t){if(!dancing(t))return;const d=t-DANCE,cols=['255,79,163','95,208,255','255,207,58','155,92,255'];for(let k=0;k<4;k++){const cx=W*(k+.5)/4+Math.sin(d*2+k)*W*.12;g.fillStyle='rgba('+cols[(k+(d*2|0))%4]+',.13)';for(let y=0;y<G;y+=2){const w=Math.round(3+y*.18);g.fillRect(Math.round(cx-w+(G-y)*Math.sin(d*1.5+k)*.25),y,w*2,2)}}}
-const LINES=[["Aşını oldun mu?",["Ben ‘bu’yum!","Ben buyum!"],"Ya çalma artık!","Lilith, gel buraya!","Piko, otur!"],["Harita bende!","Her şey parayla alınabilir!","Bir derece 60 dakikadır!","Enlem ile boylamın farkını biliyor musun?","Kuzey bu tarafta!","Güvenli bölge orada!"],["Airdrop benim!","Revive at bana!","Kod yazıyorum, bekleyin."],[["Ağlama OYNAAA!","Ağlama, oynaaa!"],["çocuum","Çocuğum"],"Sakin ol, hallederiz.","Önce bir okula gelsin!"]];
+const LINES=[[["Ben ‘bu’yum!","Ben buyum!"],"Ya çalma artık!","Lilith, gel buraya!","Piko, otur!"],["Her şey parayla alınabilir!","Bir derece 60 dakikadır!","Enlem ile boylamın farkını biliyor musun?"],["Airdrop benim!","Revive at bana!","Kod yazıyorum, bekleyin."],[["Ağlama OYNAAA!","Ağlama, oynaaa!"],["çocuum","Çocuğum"],"Halime’nin günlüğü","Önce bir okula gelsin!"]];
 const ICONS=[[".k.k.","k.k.k",".kkk.","kkkkk",".kkk."],[".bbb.","bggbb","bgbbg","bbggb",".bbb."],["k...k",".k.k.","..k..",".k.k.","k...k"],["..y..",".yyy.","yyyyy",".yyy.","..y.."]];
 const ICOL=[{k:'#ff4fa3'},{b:'#3f82d8',g:'#5fbf6a'},{k:'#f0c94a'},{y:'#ffe066'}];
 function icon(i,x,y){const m=ICONS[i];m.forEach((r,yy)=>{for(let xx=0;xx<5;xx++){const c=ICOL[i][r[xx]];if(c)R(x-2+xx,y+yy,1,1,c)}})}
@@ -728,7 +728,7 @@ function mountCU(){const ih=innerHeight,iw=innerWidth,side=iw>ih*1.05,tw=side?Ma
  [['#cuB',CU_B[CUE.B]],['#cuH',CU_H[CUE.H]]].forEach(([id,src])=>{const box=$(id);box.innerHTML='';const cn=copy(src,'');cn.style.width=PW*k+'px';cn.style.height=PH*k+'px';box.appendChild(cn)})}
 function cuTap(key){CUE[key]=(CUE[key]+1)%3;const box=$(key=='B'?'#cuB':'#cuH'),cn=box.querySelector('canvas'),x=cn.getContext('2d');x.clearRect(0,0,PW,PH);x.drawImage((key=='B'?CU_B:CU_H)[CUE[key]],0,0);
  box.classList.remove('bump');void box.offsetWidth;box.classList.add('bump');speak(key=='B'?1:3,CUL[key][CUE[key]])}
-const CU_B=[0,1,2].map(balci),CU_H=[0,1,2].map(halime),CUE={B:0,H:0},CUL={B:['Teşekkürler ekip!','Harita bende!','Haha, çok iyiymiş!'],H:['Teşekkür ederim!','Anlat bakalım.','Hihi, çok tatlısınız!']};
+const CU_B=[0,1,2].map(balci),CU_H=[0,1,2].map(halime),CUE={B:0,H:0},CUL={B:['Teşekkürler ekip!','Her şey parayla alınabilir!','Haha, çok iyiymiş!'],H:['Teşekkür ederim!','Ağlama, oynaaa!','Hihi, çok tatlısınız!']};
 
 /* ---------- events ---------- */
 const EV=[
